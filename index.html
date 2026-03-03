@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Daniyal Dev. Lift. Rise.</title>
+<style>
+/* ============================================================  TOKENS  */
+:root{
+  --bg0:#09090b;--bg1:#0f0f12;--bg2:#16161a;--bg3:#1e1e24;
+  --sf:#1a1a20;--sf2:#22222a;--sf3:#2a2a34;
+  --acc:#e8c97a;--acc2:#b89a4e;--accD:rgba(232,201,122,.12);
+  --red:#e05252;--grn:#3ecf72;--blu:#4f8ef7;--orn:#f0924a;--pur:#a78bfa;
+  --t1:#f0ede8;--t2:#9a9490;--t3:#55524e;--t4:#2e2c2a;
+  --brd:rgba(255,255,255,.065);--brd2:rgba(255,255,255,.04);
+  --fd:'Georgia','Times New Roman',serif;
+  --fm:'Courier New',monospace;
+  --fb:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);--tr:.28s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg0);color:var(--t1);font-family:var(--fb);line-height:1.7;overflow-x:hidden;}
+::selection{background:var(--acc);color:var(--bg0);}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--acc2);}
+
+/* ============================================================  NAV  */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;background:rgba(9,9,11,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--brd);transition:border-color var(--tr);}
+.nav-logo{font-family:var(--fm);font-size:.78rem;letter-spacing:.16em;color:var(--acc);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:var(--fm);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--t3);text-decoration:none;transition:color var(--tr);position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--acc);transition:width var(--tr);}
+.nav-links a:hover{color:var(--acc);}
+.nav-links a:hover::after{width:100%;}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:var(--t1);}
+
+/* ============================================================  REVEALS  */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
+.rv.vis{opacity:1;transform:none;}
+.stg .rv:nth-child(1){transition-delay:0s;}.stg .rv:nth-child(2){transition-delay:.08s;}
+.stg .rv:nth-child(3){transition-delay:.16s;}.stg .rv:nth-child(4){transition-delay:.24s;}
+.stg .rv:nth-child(5){transition-delay:.32s;}.stg .rv:nth-child(6){transition-delay:.4s;}
+
+/* ============================================================  HERO  */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8rem 2.5rem 4rem;position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--brd2) 1px,transparent 1px),linear-gradient(90deg,var(--brd2) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 85% 85% at 50% 50%,black 30%,transparent 100%);pointer-events:none;}
+#hero::after{content:'';position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(232,201,122,.08),transparent 65%);pointer-events:none;}
+.hi{position:relative;z-index:1;max-width:960px;width:100%;}
+.lbl{font-family:var(--fm);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);}
+.hhl{font-family:var(--fd);font-size:clamp(2.6rem,7.5vw,5.8rem);font-weight:400;line-height:1.04;color:var(--t1);margin-bottom:1.5rem;min-height:2.6em;}
+.cur{display:inline-block;width:3px;height:.82em;background:var(--acc);margin-left:3px;vertical-align:middle;animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.hsub{font-size:1.05rem;color:var(--t2);max-width:500px;margin-bottom:2.5rem;line-height:1.85;}
+.hcta{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 2rem;border:1px solid var(--acc);color:var(--acc);font-family:var(--fm);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;transition:background var(--tr),color var(--tr);}
+.hcta:hover{background:var(--acc);color:var(--bg0);}
+.hstats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid var(--brd);}
+.si{display:flex;flex-direction:column;}
+.sn{font-family:var(--fd);font-size:2rem;color:var(--acc);line-height:1;}
+.sl{font-family:var(--fm);font-size:.62rem;letter-spacing:.15em;color:var(--t3);text-transform:uppercase;margin-top:.3rem;}
+
+/* ============================================================  SECTIONS  */
+.psec{padding:6rem 2.5rem;max-width:1140px;margin:0 auto;}
+.sechdr{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:3.5rem;}
+.secnum{font-family:var(--fm);font-size:.68rem;color:var(--t3);}
+.sectitle{font-family:var(--fd);font-size:clamp(2rem,5vw,3.4rem);font-weight:400;color:var(--t1);line-height:1.1;}
+.secline{flex:1;height:1px;background:var(--brd);}
+
+/* ============================================================  ABOUT  */
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.abody p{color:var(--t2);margin-bottom:1.2rem;font-size:1.02rem;}
+.abody p strong{color:var(--t1);font-weight:500;}
+.acards{display:flex;flex-direction:column;gap:1rem;}
+.pc{padding:1.2rem 1.4rem;border:1px solid var(--brd);border-left:2px solid var(--acc);background:var(--sf);transition:background var(--tr);}
+.pc:hover{background:var(--sf2);}
+.pc h4{font-family:var(--fm);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-bottom:.35rem;}
+.pc p{font-size:.88rem;color:var(--t2);}
+
+/* ============================================================  SKILLS  */
+.skgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;}
+.skb{background:var(--sf);border:1px solid var(--brd);padding:2rem;position:relative;overflow:hidden;transition:border-color var(--tr),transform var(--tr);}
+.skb:hover{border-color:var(--acc2);transform:translateY(-2px);}
+.skb::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--acc),transparent);}
+.skb h3{font-family:var(--fd);font-size:1.25rem;font-weight:400;margin-bottom:.7rem;}
+.skb p{font-size:.88rem;color:var(--t2);margin-bottom:1.3rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;}
+.tag{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;padding:.28rem .65rem;border:1px solid var(--bg3);color:var(--t3);text-transform:uppercase;transition:all var(--tr);}
+.skb:hover .tag{border-color:var(--acc2);color:var(--acc2);}
+.sbar{margin-top:1.1rem;}
+.sbl{display:flex;justify-content:space-between;font-family:var(--fm);font-size:.65rem;color:var(--t3);margin-bottom:.35rem;}
+.sbt{height:2px;background:var(--bg3);border-radius:1px;overflow:hidden;}
+.sbf{height:100%;background:var(--acc);width:0;transition:width 1.1s var(--ease);}
+
+/* ============================================================  GOALS  */
+.glist{display:flex;flex-direction:column;gap:1px;background:var(--brd);}
+.grow{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:1.5rem;padding:1.7rem 2rem;background:var(--bg1);transition:background var(--tr);}
+.grow:hover{background:var(--sf);}
+.gidx{font-family:var(--fm);font-size:.62rem;color:var(--t3);text-align:center;}
+.gc h3{font-family:var(--fd);font-size:1.12rem;font-weight:400;margin-bottom:.28rem;}
+.gc p{font-size:.86rem;color:var(--t2);}
+.gstat{font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;padding:.28rem .75rem;border-radius:1px;text-transform:uppercase;white-space:nowrap;}
+.sa{background:rgba(62,207,114,.1);color:var(--grn);border:1px solid rgba(62,207,114,.3);}
+.sb{background:var(--accD);color:var(--acc);border:1px solid rgba(232,201,122,.3);}
+.ss{background:rgba(255,255,255,.03);color:var(--t3);border:1px solid var(--brd);}
+
+/* ============================================================  PROJECTS  */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;}
+.pcard{background:var(--sf);border:1px solid var(--brd);overflow:hidden;position:relative;transition:border-color var(--tr),transform var(--tr),box-shadow var(--tr);cursor:pointer;text-decoration:none;color:inherit;display:block;}
+.pcard:hover{border-color:var(--acc2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.45);}
+.pthmb{height:152px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.pt-code{background:linear-gradient(135deg,#0d1117,#161b22);}
+.pt-code::after{content:'</>';font-family:var(--fm);font-size:3.2rem;color:rgba(232,201,122,.14);letter-spacing:-.05em;}
+.pt-algo{background:linear-gradient(135deg,#0a0e1a,#0f1729);}
+.pt-algo::after{content:'\2211';font-family:var(--fd);font-size:3.8rem;color:rgba(79,142,247,.2);}
+.pt-lift{background:linear-gradient(135deg,#1a0a0a,#2a1010);}
+.pt-lift::after{content:'\2B06';font-size:3.2rem;color:rgba(192,57,43,.25);}
+.pt-ai{background:linear-gradient(135deg,#060d12,#0b1820);}
+.pt-ai::after{content:'\25C8';font-size:3.2rem;color:rgba(167,139,250,.2);}
+.pt-habit{background:linear-gradient(135deg,#071410,#0c1f18);}
+.pt-habit::after{content:'\2714';font-size:3.2rem;color:rgba(62,207,114,.22);}
+.pov{position:absolute;inset:0;background:rgba(232,201,122,.06);opacity:0;transition:opacity var(--tr);display:flex;align-items:center;justify-content:center;}
+.pcard:hover .pov{opacity:1;}
+.pov span{font-family:var(--fm);font-size:.68rem;letter-spacing:.15em;color:var(--acc);text-transform:uppercase;}
+.pbody{padding:1.4rem;}
+.pbody .lbl{display:block;margin-bottom:.55rem;}
+.pbody h3{font-family:var(--fd);font-size:1.12rem;font-weight:400;margin-bottom:.45rem;}
+.pbody p{font-size:.86rem;color:var(--t2);}
+.liveb{display:inline-flex;align-items:center;gap:.38rem;font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;color:var(--grn);background:rgba(62,207,114,.07);border:1px solid rgba(62,207,114,.22);padding:.18rem .55rem;border-radius:2px;margin-top:.7rem;text-transform:uppercase;}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--grn);animation:lp 2s ease infinite;}
+@keyframes lp{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* ============================================================  ROUTINE  */
+.rwrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.rcol h3{font-family:var(--fm);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:1.4rem;padding-bottom:.7rem;border-bottom:1px solid var(--brd);}
+.tl{display:flex;flex-direction:column;}
+.tli{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--brd);position:relative;}
+.tli:last-child{border-bottom:none;}
+.tlt{font-family:var(--fm);font-size:.68rem;color:var(--t3);padding-top:.14rem;}
+.tlb h4{font-size:.9rem;font-weight:500;color:var(--t1);margin-bottom:.18rem;}
+.tlb p{font-size:.8rem;color:var(--t3);}
+.tli::before{content:'';position:absolute;left:4.35rem;top:1.15rem;width:5px;height:5px;border-radius:50%;background:var(--acc);opacity:.45;}
+.tli.gym::before{background:var(--red);opacity:.7;}
+.tli.rest::before{background:var(--t3);opacity:.6;}
+
+/* ============================================================  FOOTER  */
+footer{border-top:1px solid var(--brd);padding:2.8rem 2.5rem;text-align:center;}
+footer p{font-family:var(--fm);font-size:.68rem;letter-spacing:.1em;color:var(--t3);text-transform:uppercase;}
+footer span{color:var(--acc);}
+
+/* ============================================================  MODAL SHELL (shared)  */
+.modal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.84);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.modal.open{opacity:1;pointer-events:all;}
+.mpanel{background:var(--bg1);border:1px solid rgba(255,255,255,.09);border-radius:8px;width:min(980px,96vw);max-height:93vh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(32px) scale(.97);transition:transform .32s var(--ease);box-shadow:0 24px 80px rgba(0,0,0,.65);}
+.modal.open .mpanel{transform:none;}
+.mtopbar{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.4rem;background:rgba(9,9,11,.96);border-bottom:1px solid var(--brd);flex-shrink:0;}
+.mtitle{font-family:var(--fm);font-size:.7rem;letter-spacing:.18em;color:var(--acc);text-transform:uppercase;}
+.mclose{background:transparent;border:1px solid var(--brd);color:var(--t2);width:28px;height:28px;border-radius:4px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all var(--tr);line-height:1;}
+.mclose:hover{border-color:var(--red);color:var(--red);}
+.mscroll{overflow-y:auto;flex:1;padding:1.4rem;}
+.mscroll::-webkit-scrollbar{width:3px;}
+.mscroll::-webkit-scrollbar-thumb{background:var(--acc2);}
+
+/* ============================================================  SHARED APP COMPONENTS  */
+.app-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.4rem;padding-bottom:1.1rem;border-bottom:1px solid var(--brd);}
+.app-logo{font-family:var(--fm);font-size:.8rem;letter-spacing:.17em;color:var(--acc);text-transform:uppercase;}
+.app-sub{font-family:var(--fm);font-size:.68rem;color:var(--t3);letter-spacing:.1em;}
+.app-btn{font-family:var(--fm);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.58rem 1.2rem;border-radius:4px;border:none;cursor:pointer;transition:all var(--tr);white-space:nowrap;}
+.abtn-p{background:var(--acc);color:var(--bg0);}
+.abtn-p:hover{background:var(--t1);}
+.abtn-g{background:transparent;color:var(--t3);border:1px solid var(--brd);}
+.abtn-g:hover{border-color:var(--acc2);color:var(--acc2);}
+.abtn-r{background:transparent;color:var(--t3);border:1px solid var(--brd);}
+.abtn-r:hover{border-color:var(--red);color:var(--red);}
+.ainp{background:var(--bg2);border:1px solid var(--brd);border-radius:4px;color:var(--t1);padding:.6rem .9rem;font-size:.88rem;font-family:var(--fb);outline:none;transition:border-color var(--tr);}
+.ainp:focus{border-color:var(--acc2);}
+.ainp::placeholder{color:var(--t3);}
+.asel{background:var(--bg2);border:1px solid var(--brd);border-radius:4px;color:var(--t2);padding:.6rem .8rem;font-size:.82rem;outline:none;cursor:pointer;font-family:var(--fb);}
+.app-section{background:var(--sf);border:1px solid var(--brd);border-radius:4px;padding:1.1rem;margin-bottom:1.1rem;}
+.app-section-title{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;color:var(--acc);text-transform:uppercase;margin-bottom:.8rem;}
+.app-row{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;}
+.app-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-bottom:1.1rem;}
+.ast{background:var(--sf);border:1px solid var(--brd);border-top:2px solid var(--acc);padding:1rem .9rem;border-radius:4px;}
+.ast .av{font-family:var(--fd);font-size:1.8rem;color:var(--acc);line-height:1;}
+.ast .al{font-family:var(--fm);font-size:.58rem;letter-spacing:.14em;color:var(--t3);text-transform:uppercase;margin-top:.25rem;}
+.app-empty{text-align:center;padding:2.5rem;color:var(--t3);font-family:var(--fm);font-size:.72rem;letter-spacing:.12em;}
+.app-table{width:100%;border-collapse:collapse;}
+.app-table th{font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);padding:.5rem .75rem;text-align:left;border-bottom:1px solid var(--brd);}
+.app-table td{padding:.65rem .75rem;font-size:.84rem;border-bottom:1px solid var(--brd2);color:var(--t2);}
+.app-table td:first-child{color:var(--t1);font-weight:500;}
+.app-table tr:last-child td{border-bottom:none;}
+.app-table tr:hover td{background:var(--sf2);}
+.badge{font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;padding:.2rem .55rem;border-radius:2px;text-transform:uppercase;white-space:nowrap;}
+.badge-grn{background:rgba(62,207,114,.1);color:var(--grn);border:1px solid rgba(62,207,114,.25);}
+.badge-red{background:rgba(224,82,82,.1);color:var(--red);border:1px solid rgba(224,82,82,.25);}
+.badge-acc{background:var(--accD);color:var(--acc);border:1px solid rgba(232,201,122,.25);}
+.badge-blu{background:rgba(79,142,247,.1);color:var(--blu);border:1px solid rgba(79,142,247,.25);}
+.badge-pur{background:rgba(167,139,250,.1);color:var(--pur);border:1px solid rgba(167,139,250,.25);}
+canvas.app-canvas{width:100%;display:block;border-radius:3px;background:#0c0c0f;}
+
+/* ============================================================
+   STUDY TRACKER SPECIFIC
+============================================================ */
+#st-sessions{display:flex;flex-direction:column;gap:.5rem;}
+.st-row{display:grid;grid-template-columns:1fr auto auto auto auto;align-items:center;gap:.7rem;background:var(--sf);border:1px solid var(--brd);border-radius:4px;padding:.85rem 1rem;transition:border-color var(--tr);}
+.st-row:hover{border-color:rgba(232,201,122,.2);}
+.st-subj{font-size:.92rem;font-weight:500;}
+.st-meta{font-family:var(--fm);font-size:.6rem;color:var(--t3);margin-top:.1rem;}
+
+/* ============================================================
+   SORTING VISUALIZER SPECIFIC
+============================================================ */
+#sv-canvas{width:100%;height:280px;}
+.sv-controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;}
+.sv-select{background:var(--bg2);border:1px solid var(--brd);border-radius:4px;color:var(--t1);padding:.55rem .8rem;font-size:.82rem;font-family:var(--fm);outline:none;cursor:pointer;}
+.sv-slider-wrap{display:flex;align-items:center;gap:.5rem;font-family:var(--fm);font-size:.65rem;color:var(--t3);}
+input[type=range]{accent-color:var(--acc);cursor:pointer;}
+.sv-stat-row{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+.sv-stat{background:var(--sf);border:1px solid var(--brd);border-radius:4px;padding:.6rem 1rem;font-family:var(--fm);font-size:.68rem;}
+.sv-stat span{color:var(--acc);font-size:.9rem;font-family:var(--fd);display:block;margin-bottom:.15rem;}
+
+/* ============================================================
+   WORKOUT LOG SPECIFIC
+============================================================ */
+#wl-list{display:flex;flex-direction:column;gap:.5rem;}
+.wl-row{display:grid;grid-template-columns:1fr auto auto auto auto auto;align-items:center;gap:.6rem;background:var(--sf);border:1px solid var(--brd);border-radius:4px;padding:.85rem 1rem;transition:border-color var(--tr);}
+.wl-row:hover{border-color:rgba(232,201,122,.2);}
+.wl-row.pr-row{border-color:rgba(232,201,122,.35);background:rgba(232,201,122,.04);}
+.wl-name{font-size:.9rem;font-weight:500;}
+.wl-date{font-family:var(--fm);font-size:.58rem;color:var(--t3);}
+.wl-val{font-family:var(--fm);font-size:.72rem;color:var(--acc2);white-space:nowrap;}
+#wl-canvas{width:100%;height:200px;}
+
+/* ============================================================
+   TEXT CLASSIFIER SPECIFIC
+============================================================ */
+.tc-textarea{width:100%;background:var(--bg2);border:1px solid var(--brd);border-radius:4px;color:var(--t1);padding:.9rem 1rem;font-size:.92rem;font-family:var(--fb);resize:vertical;min-height:110px;outline:none;line-height:1.7;transition:border-color var(--tr);}
+.tc-textarea:focus{border-color:var(--acc2);}
+.tc-result{background:var(--bg0);border:1px solid var(--brd);border-radius:4px;padding:1.2rem;margin-top:.9rem;}
+.tc-sentiment{font-family:var(--fd);font-size:2.2rem;font-weight:400;margin-bottom:.3rem;}
+.tc-conf{font-family:var(--fm);font-size:.72rem;color:var(--t2);margin-bottom:1rem;}
+.tc-bar-wrap{margin-bottom:1rem;}
+.tc-bar-label{display:flex;justify-content:space-between;font-family:var(--fm);font-size:.6rem;color:var(--t3);margin-bottom:.3rem;}
+.tc-bar-track{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.tc-bar-fill{height:100%;border-radius:3px;transition:width .8s var(--ease);}
+.tc-keywords{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;}
+.tc-kw{font-family:var(--fm);font-size:.62rem;padding:.22rem .55rem;border-radius:2px;text-transform:lowercase;}
+.tc-history{display:flex;flex-direction:column;gap:.4rem;margin-top:1rem;}
+.tc-hist-item{background:var(--sf);border:1px solid var(--brd);border-radius:4px;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;}
+.tc-hist-text{font-size:.84rem;color:var(--t2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* ============================================================
+   HABIT TRACKER SPECIFIC (copied from v2)
+============================================================ */
+.ht-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-bottom:1.1rem;}
+.ht-st{background:var(--sf);border:1px solid var(--brd);border-top:2px solid var(--acc);padding:1rem .9rem;border-radius:4px;}
+.ht-st .sv2{font-family:var(--fd);font-size:1.8rem;color:var(--acc);line-height:1;}
+.ht-st .sl2{font-family:var(--fm);font-size:.58rem;letter-spacing:.14em;color:var(--t3);text-transform:uppercase;margin-top:.25rem;}
+.disc-bar-wrap{background:var(--sf);border:1px solid var(--brd);border-radius:4px;padding:1.1rem;margin-bottom:1.1rem;}
+.disc-bar-hdr{display:flex;justify-content:space-between;margin-bottom:.75rem;}
+.disc-bar-hdr h3{font-family:var(--fm);font-size:.65rem;letter-spacing:.17em;color:var(--acc);text-transform:uppercase;}
+#htDiscLbl{font-family:var(--fm);font-size:.65rem;color:var(--t2);}
+.dtrack{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.dfill{height:100%;border-radius:3px;transition:width .9s var(--ease);}
+.httabs{display:flex;gap:2px;background:var(--bg3);padding:3px;border-radius:5px;width:fit-content;margin-bottom:1.1rem;}
+.httab{font-family:var(--fm);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;padding:.42rem 1rem;border-radius:3px;cursor:pointer;color:var(--t3);background:transparent;border:none;transition:all var(--tr);}
+.httab.active{background:var(--sf);color:var(--acc);}
+.ht-pane{display:none;}.ht-pane.active{display:block;}
+.ht-hlist{display:flex;flex-direction:column;gap:.48rem;}
+.htr{display:grid;grid-template-columns:28px 1fr auto auto auto;align-items:center;gap:.65rem;background:var(--sf);border:1px solid var(--brd);border-radius:4px;padding:.8rem .95rem;transition:all var(--tr);position:relative;overflow:hidden;}
+.htr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:background var(--tr);}
+.htr:hover{border-color:rgba(232,201,122,.2);}
+.htr.done{background:rgba(62,207,114,.04);}
+.htr.done::before{background:var(--grn);}
+.htr.brkn::before{background:var(--red);}
+.hchk{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--brd);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr);flex-shrink:0;}
+.hchk:hover{border-color:var(--grn);}
+.htr.done .hchk{background:var(--grn);border-color:var(--grn);}
+.hchk svg{width:12px;height:12px;stroke:#fff;stroke-width:2.5;fill:none;opacity:0;transition:opacity var(--tr);}
+.htr.done .hchk svg{opacity:1;}
+.hname{font-size:.9rem;font-weight:500;}
+.hcat{font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.1rem;}
+.hstreak{font-family:var(--fm);font-size:.64rem;padding:.2rem .52rem;border-radius:2px;white-space:nowrap;background:rgba(232,201,122,.08);color:var(--acc2);border:1px solid rgba(232,201,122,.16);}
+.hstreak.hot{background:rgba(232,201,122,.15);color:var(--acc);border-color:rgba(232,201,122,.4);}
+.hwarn{font-family:var(--fm);font-size:.58rem;color:var(--red);background:rgba(224,82,82,.08);border:1px solid rgba(224,82,82,.18);padding:.16rem .48rem;border-radius:2px;display:none;}
+.htr.brkn .hwarn{display:block;}
+.hdel{background:transparent;border:none;cursor:pointer;color:var(--t3);font-size:.9rem;padding:.2rem .3rem;transition:color var(--tr);line-height:1;}
+.hdel:hover{color:var(--red);}
+.ht-hm{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-bottom:.4rem;}
+.hm-cell{aspect-ratio:1;border-radius:2px;transition:transform var(--tr);}
+.hm-cell:hover{transform:scale(1.18);}
+.hm-dates{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;}
+.hm-date{font-family:var(--fm);font-size:.5rem;color:var(--t3);text-align:center;}
+.discbadge{font-family:var(--fm);font-size:.72rem;letter-spacing:.12em;padding:.28rem .85rem;border-radius:2px;text-transform:uppercase;}
+
+/* ============================================================  RESPONSIVE  */
+@media(max-width:768px){
+  nav{padding:1rem 1.25rem;}
+  .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:240px;flex-direction:column;justify-content:center;align-items:center;background:var(--bg1);border-left:1px solid var(--brd);transition:right var(--tr);z-index:199;}
+  .nav-links.open{right:0;}
+  .nav-links a{font-size:.82rem;}
+  .nav-toggle{display:flex;z-index:200;}
+  #hero{padding:6rem 1.25rem 3rem;}
+  .hstats{gap:1.5rem;}
+  .psec{padding:4rem 1.25rem;}
+  .agrid,.rwrap{grid-template-columns:1fr;gap:2rem;}
+  .grow{grid-template-columns:2rem 1fr;}
+  .gstat{display:none;}
+  .app-stats{grid-template-columns:1fr 1fr;}
+  .ht-stats-grid{grid-template-columns:1fr 1fr;}
+  .wl-row{grid-template-columns:1fr auto auto auto;}
+}
+@media(max-width:480px){
+  .hstats{flex-direction:column;gap:1.2rem;}
+  .pgrid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════  PORTFOLIO  ═══════════════ -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">[ Daniyal ]</a>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#routine">Routine</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hi">
+    <div class="rv" style="margin-bottom:1.6rem;"><span class="lbl">16 &middot; Computer Science &middot; In Progress</span></div>
+    <h1 class="hhl rv"><span id="typeTgt"></span><span class="cur"></span></h1>
+    <p class="hsub rv">I'm not building a portfolio. I'm building a foundation — one pull-up, one algorithm, one day at a time. Discipline isn't a habit. It's an identity.</p>
+    <a href="#about" class="hcta rv"><span>→</span> See the work</a>
+    <div class="hstats stg">
+      <div class="si rv"><span class="sn">5 AM</span><span class="sl">Wake-up time</span></div>
+      <div class="si rv"><span class="sn">6+</span><span class="sl">Hours coding / day</span></div>
+      <div class="si rv"><span class="sn">365</span><span class="sl">Days of consistency</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="psec" id="about">
+  <div class="sechdr rv"><span class="secnum">01</span><h2 class="sectitle">About Me</h2><div class="secline"></div></div>
+  <div class="agrid">
+    <div class="abody rv">
+      <p>My name is Daniayl. I'm a 16-year-old computer science student who decided early on that <strong>average was not an option.</strong> Every morning starts before the sun rises. Every night ends with something learned.</p>
+      <p>I believe the gym and the keyboard teach the same lesson: <strong>you only grow under resistance.</strong> Progress compounds. The reps add up. The commits add up. One day it tips.</p>
+      <p>I'm not chasing trends. I'm building fundamentals — in code, in strength, and in character.</p>
+      <p style="color:var(--t3);font-family:var(--fm);font-size:.76rem;margin-top:1.8rem;">Rawalpindi, Pakistan · Available for mentorship &amp; collaboration</p>
+    </div>
+    <div class="acards stg">
+      <div class="pc rv"><h4>Discipline over motivation</h4><p>Motivation is temporary. Systems are permanent. I show up regardless.</p></div>
+      <div class="pc rv"><h4>Deep work, no shortcuts</h4><p>Two focused hours beat eight distracted ones. I protect my attention like an asset.</p></div>
+      <div class="pc rv"><h4>Learn by building</h4><p>Theory without practice is noise. Every concept gets tested in real code.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="psec" id="skills">
+  <div class="sechdr rv"><span class="secnum">02</span><h2 class="sectitle">Skills</h2><div class="secline"></div></div>
+  <div class="skgrid stg">
+    <div class="skb rv"><h3>Programming</h3>
+      <p>Building real projects, not just tutorials. Clean, efficient code that solves real problems.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C++</span><span class="tag">HTML/CSS</span><span class="tag">SQL</span></div>
+      <div class="sbar"><div class="sbl"><span>Python</span><span>72%</span></div><div class="sbt"><div class="sbf" data-w="72"></div></div></div>
+      <div class="sbar"><div class="sbl"><span>JavaScript</span><span>58%</span></div><div class="sbt"><div class="sbf" data-w="58"></div></div></div>
+    </div>
+    <div class="skb rv"><h3>Problem Solving</h3>
+      <p>Algorithms and data structures — the language of logical thinking, not just interview prep.</p>
+      <div class="tags"><span class="tag">Algorithms</span><span class="tag">DSA</span><span class="tag">Logic</span><span class="tag">LeetCode</span></div>
+      <div class="sbar"><div class="sbl"><span>Algorithmic thinking</span><span>65%</span></div><div class="sbt"><div class="sbf" data-w="65"></div></div></div>
+      <div class="sbar"><div class="sbl"><span>Math foundations</span><span>70%</span></div><div class="sbt"><div class="sbf" data-w="70"></div></div></div>
+    </div>
+    <div class="skb rv"><h3>Consistency</h3>
+      <p>Showing up daily, even when progress feels invisible, is how breakthroughs happen.</p>
+      <div class="tags"><span class="tag">Daily habits</span><span class="tag">Goal tracking</span><span class="tag">Long-term vision</span></div>
+      <div class="sbar"><div class="sbl"><span>Streak / discipline</span><span>90%</span></div><div class="sbt"><div class="sbf" data-w="90"></div></div></div>
+      <div class="sbar"><div class="sbl"><span>Physical training</span><span>80%</span></div><div class="sbt"><div class="sbf" data-w="80"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="psec" id="goals">
+  <div class="sechdr rv"><span class="secnum">03</span><h2 class="sectitle">Goals</h2><div class="secline"></div></div>
+  <div class="glist stg">
+    <div class="grow rv"><div class="gidx">01</div><div class="gc"><h3>Win a CS Scholarship</h3><p>Full funding for a top-tier university through academic excellence and portfolio strength.</p></div><span class="gstat sa">Active</span></div>
+    <div class="grow rv"><div class="gidx">02</div><div class="gc"><h3>Master AI &amp; Machine Learning</h3><p>Move from consumer to creator — build systems that learn, not just apps that run.</p></div><span class="gstat sb">Building</span></div>
+    <div class="grow rv"><div class="gidx">03</div><div class="gc"><h3>Achieve Financial Independence</h3><p>Use code as leverage. Build something that generates real-world value.</p></div><span class="gstat sb">Building</span></div>
+    <div class="grow rv"><div class="gidx">04</div><div class="gc"><h3>Compete in International Olympiads</h3><p>Represent Pakistan in competitive programming and mathematics globally.</p></div><span class="gstat ss">Upcoming</span></div>
+    <div class="grow rv"><div class="gidx">05</div><div class="gc"><h3>Publish Original Research</h3><p>Contribute something new to the field — not regurgitate what exists.</p></div><span class="gstat ss">Upcoming</span></div>
+  </div>
+</section>
+
+<section class="psec" id="projects">
+  <div class="sechdr rv"><span class="secnum">04</span><h2 class="sectitle">Projects</h2><div class="secline"></div></div>
+  <div class="pgrid stg">
+    <div class="pcard rv" style="border-color:rgba(62,207,114,.2);" onclick="openModal('htModal',htInit)">
+      <div class="pthmb pt-habit"><div class="pov"><span>Launch App →</span></div></div>
+      <div class="pbody"><span class="lbl">JavaScript · Canvas · localStorage</span><h3>Performance Habit Tracker</h3><p>Full command center — habits, streaks, discipline score, live canvas graph and heatmap analytics.</p><div class="liveb"><span class="ldot"></span>Click to Launch</div></div>
+    </div>
+    <div class="pcard rv" style="border-color:rgba(232,201,122,.15);" onclick="openModal('stModal',stInit)">
+      <div class="pthmb pt-code"><div class="pov"><span>Launch App →</span></div></div>
+      <div class="pbody"><span class="lbl">JavaScript · localStorage · CSV Export</span><h3>Study Tracker</h3><p>Log every session, track subject streaks, visualize weekly study hours and export full reports.</p><div class="liveb"><span class="ldot"></span>Click to Launch</div></div>
+    </div>
+    <div class="pcard rv" style="border-color:rgba(79,142,247,.15);" onclick="openModal('svModal',svInit)">
+      <div class="pthmb pt-algo"><div class="pov"><span>Launch App →</span></div></div>
+      <div class="pbody"><span class="lbl">JavaScript · Canvas API · Animations</span><h3>Sorting Visualizer</h3><p>8 algorithms animated in real-time with live comparisons, swap counters and speed control.</p><div class="liveb"><span class="ldot"></span>Click to Launch</div></div>
+    </div>
+    <div class="pcard rv" style="border-color:rgba(224,82,82,.15);" onclick="openModal('wlModal',wlInit)">
+      <div class="pthmb pt-lift"><div class="pov"><span>Launch App →</span></div></div>
+      <div class="pbody"><span class="lbl">JavaScript · Canvas · localStorage</span><h3>Workout Log</h3><p>Progressive overload tracker with per-exercise PR detection, volume charts and full history.</p><div class="liveb"><span class="ldot"></span>Click to Launch</div></div>
+    </div>
+    <div class="pcard rv" style="border-color:rgba(167,139,250,.15);" onclick="openModal('tcModal',tcInit)">
+      <div class="pthmb pt-ai"><div class="pov"><span>Launch App →</span></div></div>
+      <div class="pbody"><span class="lbl">JavaScript · NLP · Lexical Analysis</span><h3>Text Classifier</h3><p>Sentiment analyzer with confidence scoring, keyword extraction and batch analysis mode.</p><div class="liveb"><span class="ldot"></span>Click to Launch</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="psec" id="routine">
+  <div class="sechdr rv"><span class="secnum">05</span><h2 class="sectitle">Daily Routine</h2><div class="secline"></div></div>
+  <div class="rwrap">
+    <div class="rcol rv"><h3>Training Days — Mon / Wed / Fri</h3>
+      <div class="tl">
+        <div class="tli gym"><span class="tlt">05:00</span><div class="tlb"><h4>Wake-up &amp; cold water</h4><p>No phone. No snooze.</p></div></div>
+        <div class="tli gym"><span class="tlt">05:30</span><div class="tlb"><h4>Gym session</h4><p>Compound lifts. Progressive overload.</p></div></div>
+        <div class="tli"><span class="tlt">07:15</span><div class="tlb"><h4>Deep work block #1</h4><p>Algorithms / math / hard CS.</p></div></div>
+        <div class="tli"><span class="tlt">13:00</span><div class="tlb"><h4>Project work</h4><p>Build. Commit. Ship.</p></div></div>
+        <div class="tli"><span class="tlt">17:00</span><div class="tlb"><h4>Review &amp; reading</h4><p>Docs, textbooks, one article.</p></div></div>
+        <div class="tli rest"><span class="tlt">21:30</span><div class="tlb"><h4>Wind down</h4><p>Journal. Plan tomorrow. Lights out 22:00.</p></div></div>
+      </div>
+    </div>
+    <div class="rcol rv"><h3>Study Days — Tue / Thu / Sat</h3>
+      <div class="tl">
+        <div class="tli"><span class="tlt">06:00</span><div class="tlb"><h4>Wake-up &amp; review notes</h4><p>Spaced repetition flashcards.</p></div></div>
+        <div class="tli"><span class="tlt">07:00</span><div class="tlb"><h4>Deep work — CS</h4><p>New concepts, lectures, competitive problems.</p></div></div>
+        <div class="tli gym"><span class="tlt">10:30</span><div class="tlb"><h4>Active recovery / walk</h4><p>30 min. Let ideas form.</p></div></div>
+        <div class="tli"><span class="tlt">12:00</span><div class="tlb"><h4>Project or LeetCode</h4><p>Side project or open source.</p></div></div>
+        <div class="tli"><span class="tlt">16:00</span><div class="tlb"><h4>Math / theory</h4><p>Discrete math, linear algebra.</p></div></div>
+        <div class="tli rest"><span class="tlt">21:00</span><div class="tlb"><h4>Rest &amp; reflection</h4><p>What did I learn? Sleep by 22:00.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><p>Built by <span>Daniyal</span> · 2026 · Every line written by <span>Dedication</span></p></footer>
+
+
+<!-- ═══════════════  MODAL 1: HABIT TRACKER  ═══════════════ -->
+<div class="modal" id="htModal">
+  <div class="mpanel">
+    <div class="mtopbar"><span class="mtitle">⬛ Habit Tracker — Performance OS</span><button class="mclose" onclick="closeModal('htModal')">✕</button></div>
+    <div class="mscroll">
+      <div class="app-head">
+        <span class="app-logo">[ Command Center ]</span>
+        <span id="htDate" class="app-sub"></span>
+        <span id="htDiscBadge" class="discbadge">DISC: —</span>
+      </div>
+      <div class="ht-stats-grid">
+        <div class="ht-st"><div class="sv2" id="htST">0</div><div class="sl2">Total Streak</div></div>
+        <div class="ht-st"><div class="sv2" id="htSL">0</div><div class="sl2">Longest Streak</div></div>
+        <div class="ht-st"><div class="sv2" id="htSR">0%</div><div class="sl2">Today's Rate</div></div>
+        <div class="ht-st"><div class="sv2" id="htSW">0%</div><div class="sl2">Weekly Score</div></div>
+      </div>
+      <div class="disc-bar-wrap">
+        <div class="disc-bar-hdr"><h3>Discipline Score</h3><span id="htDiscLbl">—</span></div>
+        <div class="dtrack"><div id="htDfill" class="dfill" style="width:0%"></div></div>
+      </div>
+      <div class="httabs">
+        <button class="httab active" onclick="htTab(this,'ht-today')">Today</button>
+        <button class="httab" onclick="htTab(this,'ht-history')">History</button>
+        <button class="httab" onclick="htTab(this,'ht-graph')">Graph</button>
+      </div>
+      <!-- Today -->
+      <div class="ht-pane active" id="ht-today">
+        <div class="app-section">
+          <div class="app-section-title">Add Habit</div>
+          <div class="app-row">
+            <input class="ainp" style="flex:1;min-width:150px;" id="htInp" placeholder="e.g. Gym, Study 4h, No Social Media…" maxlength="50"/>
+            <select class="asel" id="htCat"><option>Training</option><option>Study</option><option>Coding</option><option>Health</option><option>Discipline</option><option>Mental</option><option>Other</option></select>
+            <button class="app-btn abtn-p" onclick="htAdd()">+ Add</button>
+          </div>
+        </div>
+        <div id="htList" class="ht-hlist"></div>
+      </div>
+      <!-- History -->
+      <div class="ht-pane" id="ht-history">
+        <div class="app-section" style="margin-bottom:.9rem;">
+          <div class="app-section-title">14-Day Heatmap</div>
+          <div id="htHeatmap" class="ht-hm"></div>
+          <div id="htHmD" class="hm-dates"></div>
+        </div>
+        <div class="app-section">
+          <div class="app-section-title">Habit Performance</div>
+          <table class="app-table"><thead><tr><th>Habit</th><th>Cat</th><th>Streak</th><th>Best</th><th>Total Days</th></tr></thead><tbody id="htHistBody"></tbody></table>
+        </div>
+      </div>
+      <!-- Graph -->
+      <div class="ht-pane" id="ht-graph">
+        <div class="app-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem;">
+            <span class="app-section-title" style="margin:0;">Performance Graph — Last 14 Days</span>
+            <div style="display:flex;gap:.9rem;flex-wrap:wrap;">
+              <span style="font-family:var(--fm);font-size:.6rem;color:var(--t3);display:flex;align-items:center;gap:.3rem;"><span style="width:8px;height:8px;border-radius:50%;background:#e8c97a;display:inline-block;"></span>Completion</span>
+              <span style="font-family:var(--fm);font-size:.6rem;color:var(--t3);display:flex;align-items:center;gap:.3rem;"><span style="width:8px;height:8px;border-radius:50%;background:#3ecf72;display:inline-block;"></span>Momentum</span>
+            </div>
+          </div>
+          <canvas class="app-canvas" id="htCanvas" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════  MODAL 2: STUDY TRACKER  ═══════════════ -->
+<div class="modal" id="stModal">
+  <div class="mpanel">
+    <div class="mtopbar"><span class="mtitle">📚 Study Tracker — Session Logger</span><button class="mclose" onclick="closeModal('stModal')">✕</button></div>
+    <div class="mscroll">
+      <div class="app-head">
+        <span class="app-logo">[ Study OS ]</span>
+        <span id="stDate" class="app-sub"></span>
+      </div>
+      <div class="app-stats">
+        <div class="ast"><div class="av" id="stTotalH">0h</div><div class="al">Total Hours</div></div>
+        <div class="ast"><div class="av" id="stTodayH">0h</div><div class="al">Today</div></div>
+        <div class="ast"><div class="av" id="stStreak">0</div><div class="al">Day Streak</div></div>
+        <div class="ast"><div class="av" id="stSessions">0</div><div class="al">Sessions</div></div>
+      </div>
+      <!-- Add -->
+      <div class="app-section">
+        <div class="app-section-title">Log Session</div>
+        <div class="app-row" style="gap:.55rem;">
+          <input class="ainp" style="flex:2;min-width:130px;" id="stSubj" placeholder="Subject (e.g. Algorithms, Math…)" maxlength="40"/>
+          <input class="ainp" type="number" style="width:80px;" id="stHours" placeholder="Hours" min="0.25" max="12" step="0.25"/>
+          <input class="ainp" type="number" style="width:80px;" id="stMins" placeholder="Mins" min="0" max="59" step="5"/>
+          <select class="asel" id="stType"><option>Deep Work</option><option>Practice</option><option>Reading</option><option>Review</option><option>Project</option><option>Lecture</option></select>
+          <input class="ainp" style="width:110px;" type="date" id="stDateInp"/>
+          <button class="app-btn abtn-p" onclick="stAdd()">+ Log</button>
+        </div>
+        <div style="margin-top:.65rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+          <button class="app-btn abtn-g" onclick="stExport()">Export CSV</button>
+          <button class="app-btn abtn-g" onclick="stClearToday()">Clear Today</button>
+        </div>
+      </div>
+      <!-- Weekly chart -->
+      <div class="app-section">
+        <div class="app-section-title">Weekly Hours — Last 7 Days</div>
+        <canvas class="app-canvas" id="stCanvas" height="180"></canvas>
+      </div>
+      <!-- Sessions list -->
+      <div class="app-section">
+        <div class="app-section-title">Recent Sessions</div>
+        <div id="st-sessions"></div>
+      </div>
+      <!-- Subject breakdown -->
+      <div class="app-section">
+        <div class="app-section-title">Subject Breakdown</div>
+        <table class="app-table"><thead><tr><th>Subject</th><th>Total Hours</th><th>Sessions</th><th>Last Session</th></tr></thead><tbody id="stSubjBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════  MODAL 3: SORTING VISUALIZER  ═══════════════ -->
+<div class="modal" id="svModal">
+  <div class="mpanel">
+    <div class="mtopbar"><span class="mtitle">∑ Sorting Visualizer — 8 Algorithms</span><button class="mclose" onclick="closeModal('svModal')">✕</button></div>
+    <div class="mscroll">
+      <div class="app-head">
+        <span class="app-logo">[ Algorithm Lab ]</span>
+        <span class="app-sub">Watch algorithms think in real time</span>
+      </div>
+      <div class="sv-controls">
+        <select class="sv-select" id="svAlgo">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+          <option value="shell">Shell Sort</option>
+          <option value="heap">Heap Sort</option>
+          <option value="counting">Counting Sort</option>
+        </select>
+        <div class="sv-slider-wrap">
+          <span>Size:</span>
+          <input type="range" id="svSize" min="10" max="80" value="40"/>
+          <span id="svSizeLbl">40</span>
+        </div>
+        <div class="sv-slider-wrap">
+          <span>Speed:</span>
+          <input type="range" id="svSpeed" min="1" max="10" value="5"/>
+          <span id="svSpeedLbl">5</span>
+        </div>
+        <button class="app-btn abtn-p" id="svStartBtn" onclick="svStart()">▶ Sort</button>
+        <button class="app-btn abtn-g" onclick="svShuffle()">⟳ Shuffle</button>
+        <button class="app-btn abtn-g" onclick="svReset()">Reset</button>
+      </div>
+      <div class="sv-stat-row">
+        <div class="sv-stat"><span id="svCmps">0</span>Comparisons</div>
+        <div class="sv-stat"><span id="svSwps">0</span>Swaps</div>
+        <div class="sv-stat"><span id="svTime">0ms</span>Time</div>
+        <div class="sv-stat"><span id="svStatus">Ready</span>Status</div>
+      </div>
+      <canvas class="app-canvas" id="sv-canvas" height="280"></canvas>
+      <!-- Algorithm info -->
+      <div class="app-section" style="margin-top:1rem;">
+        <div class="app-section-title">Algorithm Info</div>
+        <div id="svInfo" style="font-size:.86rem;color:var(--t2);line-height:1.75;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════  MODAL 4: WORKOUT LOG  ═══════════════ -->
+<div class="modal" id="wlModal">
+  <div class="mpanel">
+    <div class="mtopbar"><span class="mtitle">⬆ Workout Log — Progressive Overload</span><button class="mclose" onclick="closeModal('wlModal')">✕</button></div>
+    <div class="mscroll">
+      <div class="app-head">
+        <span class="app-logo">[ Strength OS ]</span>
+        <span id="wlDate" class="app-sub"></span>
+      </div>
+      <div class="app-stats">
+        <div class="ast"><div class="av" id="wlSessions">0</div><div class="al">Total Sessions</div></div>
+        <div class="ast"><div class="av" id="wlVolume">0</div><div class="al">Total Volume (kg)</div></div>
+        <div class="ast"><div class="av" id="wlPRs">0</div><div class="al">PRs Set</div></div>
+        <div class="ast"><div class="av" id="wlStreak">0</div><div class="al">Week Streak</div></div>
+      </div>
+      <!-- Log lift -->
+      <div class="app-section">
+        <div class="app-section-title">Log Set</div>
+        <div class="app-row">
+          <input class="ainp" style="flex:2;min-width:120px;" id="wlExInp" placeholder="Exercise (e.g. Bench Press, Squat…)" maxlength="40" list="wlExList"/>
+          <datalist id="wlExList">
+            <option>Bench Press</option><option>Squat</option><option>Deadlift</option>
+            <option>Pull-up</option><option>Overhead Press</option><option>Barbell Row</option>
+            <option>Dumbbell Curl</option><option>Tricep Dip</option><option>Leg Press</option>
+          </datalist>
+          <input class="ainp" type="number" style="width:70px;" id="wlSets" placeholder="Sets" min="1" max="20" value="3"/>
+          <input class="ainp" type="number" style="width:70px;" id="wlReps" placeholder="Reps" min="1" max="100" value="8"/>
+          <input class="ainp" type="number" style="width:80px;" id="wlWeight" placeholder="kg" min="0" max="500" step="0.5" value=""/>
+          <input class="ainp" type="date" id="wlDateInp" style="width:120px;"/>
+          <button class="app-btn abtn-p" onclick="wlAdd()">+ Log</button>
+        </div>
+      </div>
+      <!-- Exercise selector for chart -->
+      <div class="app-section">
+        <div class="app-section-title">Progress Chart</div>
+        <div class="app-row" style="margin-bottom:.75rem;">
+          <select class="asel" id="wlChartEx" onchange="wlDrawChart()"><option value="">Select exercise…</option></select>
+        </div>
+        <canvas class="app-canvas" id="wl-canvas" height="200"></canvas>
+      </div>
+      <!-- History -->
+      <div class="app-section">
+        <div class="app-section-title">Workout History</div>
+        <div id="wl-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════  MODAL 5: TEXT CLASSIFIER  ═══════════════ -->
+<div class="modal" id="tcModal">
+  <div class="mpanel">
+    <div class="mtopbar"><span class="mtitle">◈ Text Classifier — Sentiment Analysis</span><button class="mclose" onclick="closeModal('tcModal')">✕</button></div>
+    <div class="mscroll">
+      <div class="app-head">
+        <span class="app-logo">[ NLP Engine ]</span>
+        <span class="app-sub">Lexical sentiment analysis · keyword extraction</span>
+      </div>
+      <div class="app-stats">
+        <div class="ast"><div class="av" id="tcAnalyzed">0</div><div class="al">Analyzed</div></div>
+        <div class="ast"><div class="av" id="tcPositive">0</div><div class="al">Positive</div></div>
+        <div class="ast"><div class="av" id="tcNegative">0</div><div class="al">Negative</div></div>
+        <div class="ast"><div class="av" id="tcNeutral">0</div><div class="al">Neutral</div></div>
+      </div>
+      <!-- Input -->
+      <div class="app-section">
+        <div class="app-section-title">Analyze Text</div>
+        <textarea class="tc-textarea" id="tcInput" placeholder="Enter any text — a tweet, review, paragraph, or note. The classifier will detect sentiment, confidence, emotion, and key signal words…"></textarea>
+        <div class="app-row" style="margin-top:.65rem;">
+          <button class="app-btn abtn-p" onclick="tcAnalyze()">⟳ Analyze</button>
+          <button class="app-btn abtn-g" onclick="tcBatch()">Batch Demo</button>
+          <button class="app-btn abtn-g" onclick="tcClear()">Clear</button>
+        </div>
+      </div>
+      <!-- Result -->
+      <div id="tcResult" style="display:none;" class="app-section">
+        <div class="app-section-title">Result</div>
+        <div class="tc-result">
+          <div id="tcSentLabel" class="tc-sentiment"></div>
+          <div id="tcConf" class="tc-conf"></div>
+          <div class="tc-bar-wrap">
+            <div class="tc-bar-label"><span>Positive</span><span id="tcPPct">0%</span></div>
+            <div class="tc-bar-track"><div id="tcPBar" class="tc-bar-fill" style="background:var(--grn);width:0%"></div></div>
+          </div>
+          <div class="tc-bar-wrap">
+            <div class="tc-bar-label"><span>Negative</span><span id="tcNPct">0%</span></div>
+            <div class="tc-bar-track"><div id="tcNBar" class="tc-bar-fill" style="background:var(--red);width:0%"></div></div>
+          </div>
+          <div class="tc-bar-wrap">
+            <div class="tc-bar-label"><span>Neutral</span><span id="tcUPct">0%</span></div>
+            <div class="tc-bar-track"><div id="tcUBar" class="tc-bar-fill" style="background:var(--blu);width:0%"></div></div>
+          </div>
+          <div id="tcEmotionRow" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem;margin-bottom:.3rem;font-family:var(--fm);font-size:.62rem;color:var(--t3);">Emotions detected:</div>
+          <div id="tcKwRow" class="tc-keywords"></div>
+          <div style="margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--brd);">
+            <div style="font-family:var(--fm);font-size:.62rem;color:var(--t3);margin-bottom:.4rem;letter-spacing:.1em;text-transform:uppercase;">Analysis</div>
+            <div id="tcAnalysis" style="font-size:.88rem;color:var(--t2);line-height:1.75;"></div>
+          </div>
+        </div>
+      </div>
+      <!-- History -->
+      <div class="app-section">
+        <div class="app-section-title">Analysis History</div>
+        <div id="tcHistory" class="tc-history"><div class="app-empty">No analyses yet</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+/* ────────────────────────────────────────────
+   PORTFOLIO CORE
+──────────────────────────────────────────── */
+// Nav
+const nToggle = document.getElementById('navToggle');
+const nLinks = document.getElementById('navLinks');
+nToggle.addEventListener('click', () => nLinks.classList.toggle('open'));
+nLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nLinks.classList.remove('open')));
+
+// Typing
+const headlines = ["Building Strength.\nBuilding Code.\nBuilding Future.","Discipline\nis a decision\nmade daily.","Write code.\nLift heavy.\nRepeat."];
+const tt = document.getElementById('typeTgt');
+let _hi=0,_ci=0,_del=false,_p=false;
+function typeIt(){
+  if(_p)return;
+  const c=headlines[_hi];
+  if(!_del){ tt.innerHTML=c.slice(0,_ci+1).replace(/\n/g,'<br>'); _ci++; if(_ci===c.length){_p=true;setTimeout(()=>{_p=false;_del=true;typeIt();},2800);return;} setTimeout(typeIt,55); }
+  else{ tt.innerHTML=c.slice(0,_ci-1).replace(/\n/g,'<br>'); _ci--; if(_ci===0){_del=false;_hi=(_hi+1)%headlines.length;setTimeout(typeIt,400);return;} setTimeout(typeIt,28); }
+}
+setTimeout(typeIt,700);
+
+// Scroll reveals + skill bars
+const ro = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vis'); e.target.querySelectorAll('.sbf').forEach(b=>b.style.width=b.dataset.w+'%'); ro.unobserve(e.target); } });
+},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+// Nav scroll
+const mn=document.getElementById('mainNav');
+window.addEventListener('scroll',()=>{ mn.style.borderBottomColor=window.scrollY>60?'rgba(255,255,255,.1)':'rgba(255,255,255,.065)'; },{passive:true});
+
+/* ────────────────────────────────────────────
+   MODAL SYSTEM
+──────────────────────────────────────────── */
+const modalCallbacks = {};
+function openModal(id, cb){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+  if(cb) cb();
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) closeModal(m.id); });
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id)); });
+
+/* ═══════════════════════════════════════════
+   PROJECT 1: HABIT TRACKER
+═══════════════════════════════════════════ */
+const HT_KEY='htOSv5';
+function htLoad(){ try{return JSON.parse(localStorage.getItem(HT_KEY))||{habits:[],history:{}};}catch{return{habits:[],history:{}};} }
+function htSave(d){ localStorage.setItem(HT_KEY,JSON.stringify(d)); }
+function p2(n){return String(n).padStart(2,'0');}
+function htToday(){ const d=new Date(); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; }
+function htDKey(off){ const d=new Date(); d.setDate(d.getDate()+off); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; }
+function htShort(off){ const d=new Date(); d.setDate(d.getDate()+off); return `${p2(d.getMonth()+1)}/${p2(d.getDate())}`; }
+function htFull(){ return new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase(); }
+function htEsc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function htStreak(id,hist){
+  let s=0,d=new Date();
+  if(!(hist[htToday()]||[]).includes(id)) d.setDate(d.getDate()-1);
+  for(let i=0;i<730;i++){
+    const k=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+    if((hist[k]||[]).includes(id)){s++;d.setDate(d.getDate()-1);}else break;
+  }
+  return s;
+}
+function htBest(id,hist){
+  const days=Object.keys(hist).sort(); let best=0,cur=0,prev=null;
+  for(const day of days){ if(!(hist[day]||[]).includes(id)){cur=0;prev=null;continue;} if(!prev){cur=1;}else{const diff=(new Date(day)-new Date(prev))/(86400000);cur=diff===1?cur+1:1;} if(cur>best)best=cur; prev=day; }
+  return best;
+}
+function htTotalDays(id,hist){ return Object.values(hist).filter(a=>a.includes(id)).length; }
+function htBroken(h,hist){
+  const created=new Date(h.createdAt),now=new Date();
+  if((now-created)<86400000)return false;
+  if((hist[htToday()]||[]).includes(h.id))return false;
+  return !((hist[htDKey(-1)]||[]).includes(h.id));
+}
+function htStats(habits,hist){
+  if(!habits.length)return{total:0,longest:0,rate:0,weekly:0,discipline:0};
+  const t=htToday(),done=(hist[t]||[]).filter(id=>habits.find(h=>h.id===id)).length;
+  const rate=Math.round(done/habits.length*100);
+  let total=0,longest=0;
+  for(const h of habits){ const s=htStreak(h.id,hist); total+=s; const b=htBest(h.id,hist); if(b>longest)longest=b; }
+  let ws=0;
+  for(let i=0;i<7;i++){const k=htDKey(-i);const dn=(hist[k]||[]).filter(id=>habits.find(h=>h.id===id)).length;ws+=habits.length?dn/habits.length:0;}
+  const weekly=Math.round(ws/7*100);
+  const disc=Math.min(100,Math.round(weekly*.4+Math.min(longest,30)/30*35+rate*.25));
+  return{total,longest,rate,weekly,discipline:disc};
+}
+
+function htAdd(){
+  const inp=document.getElementById('htInp'),cat=document.getElementById('htCat').value,name=inp.value.trim();
+  if(!name){inp.focus();return;}
+  const d=htLoad(); d.habits.push({id:Date.now(),name,cat,createdAt:htToday()}); htSave(d); inp.value=''; htRender();
+}
+function htDelete(id){ const d=htLoad(); d.habits=d.habits.filter(h=>h.id!==id); for(const day in d.history) d.history[day]=d.history[day].filter(x=>x!==id); htSave(d); htRender(); }
+function htToggle(id){ const d=htLoad(),t=htToday(); if(!d.history[t])d.history[t]=[]; const i=d.history[t].indexOf(id); if(i===-1)d.history[t].push(id); else d.history[t].splice(i,1); htSave(d); htRender(); if(document.getElementById('ht-graph').classList.contains('active'))htDrawGraph(); }
+document.getElementById('htInp').addEventListener('keydown',e=>{ if(e.key==='Enter')htAdd(); });
+
+function htTab(btn,id){
+  document.querySelectorAll('.httab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.ht-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active'); document.getElementById(id).classList.add('active');
+  if(id==='ht-graph')setTimeout(htDrawGraph,30);
+  if(id==='ht-history')htRenderHist();
+}
+
+function htRender(){
+  const d=htLoad(),st=htStats(d.habits,d.history);
+  document.getElementById('htDate').textContent=htFull();
+  const badge=document.getElementById('htDiscBadge');
+  badge.textContent=`DISC: ${st.discipline}`;
+  if(st.discipline>=80){badge.style.background='var(--acc)';badge.style.color='var(--bg0)';}
+  else if(st.discipline>=50){badge.style.background='rgba(232,201,122,.15)';badge.style.color='var(--acc)';}
+  else{badge.style.background='rgba(224,82,82,.12)';badge.style.color='var(--red)';}
+  document.getElementById('htST').textContent=st.total;
+  document.getElementById('htSL').textContent=st.longest;
+  document.getElementById('htSR').textContent=st.rate+'%';
+  document.getElementById('htSW').textContent=st.weekly+'%';
+  const fill=document.getElementById('htDfill');
+  fill.style.width=st.discipline+'%';
+  fill.style.background=st.discipline>=80?'var(--acc)':st.discipline>=50?'#b89a4e':'var(--red)';
+  const labels=['START — Day 1 begins now.','WEAK — Fix the streak.','BUILDING — Don\'t stop.','STRONG — Stay locked.','ELITE — Keep going.'];
+  document.getElementById('htDiscLbl').textContent=labels[Math.floor(st.discipline/25)];
+  // List
+  const list=document.getElementById('htList'),t=htToday();
+  if(!d.habits.length){list.innerHTML='<div class="app-empty">NO HABITS YET — ADD ONE ABOVE</div>';return;}
+  list.innerHTML='';
+  const cats={Training:'#e05252',Study:'#4f8ef7',Coding:'#e8c97a',Health:'#3ecf72',Discipline:'#b89a4e',Mental:'#a78bfa',Other:'#9a9490'};
+  d.habits.forEach(h=>{
+    const done=(d.history[t]||[]).includes(h.id),streak=htStreak(h.id,d.history),broken=htBroken(h,d.history),cc=cats[h.cat]||'#9a9490';
+    const row=document.createElement('div');
+    row.className=`htr${done?' done':''}${broken&&!done?' brkn':''}`;
+    row.innerHTML=`<button class="hchk" onclick="htToggle(${h.id})"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></button><div><div class="hname">${htEsc(h.name)}</div><div class="hcat" style="color:${cc}">${h.cat}</div></div><span class="hwarn">⚠ BREAK</span><span class="hstreak${streak>=7?' hot':''}">${streak}d 🔥</span><button class="hdel" onclick="htDelete(${h.id})">✕</button>`;
+    list.appendChild(row);
+  });
+}
+function htRenderHist(){
+  const d=htLoad();
+  const hm=document.getElementById('htHeatmap'),hmd=document.getElementById('htHmD');
+  hm.innerHTML='';hmd.innerHTML='';
+  for(let i=13;i>=0;i--){
+    const k=htDKey(-i),total=d.habits.length||1,done=(d.history[k]||[]).filter(id=>d.habits.find(h=>h.id===id)).length,pct=done/total;
+    const c=document.createElement('div'); c.className='hm-cell'; c.title=`${htShort(-i)}: ${Math.round(pct*100)}%`;
+    c.style.background=pct===0?'var(--bg3)':`rgba(62,207,114,${.15+pct*.75})`; hm.appendChild(c);
+    const dl=document.createElement('div'); dl.className='hm-date'; dl.textContent=new Date(new Date().setDate(new Date().getDate()-i)).getDate(); hmd.appendChild(dl);
+  }
+  const tb=document.getElementById('htHistBody'); tb.innerHTML='';
+  if(!d.habits.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--t3);">No habits yet</td></tr>';return;}
+  d.habits.forEach(h=>{
+    const cur=htStreak(h.id,d.history),best=htBest(h.id,d.history),tot=htTotalDays(h.id,d.history);
+    const tr=document.createElement('tr'); tr.innerHTML=`<td>${htEsc(h.name)}</td><td>${h.cat}</td><td>${cur}d</td><td>${best}d</td><td>${tot}</td>`; tb.appendChild(tr);
+  });
+}
+function htDrawGraph(){
+  const canvas=document.getElementById('htCanvas'); if(!canvas||!canvas.offsetWidth)return;
+  const d=htLoad(),dpr=window.devicePixelRatio||1;
+  canvas.width=canvas.offsetWidth*dpr; canvas.height=canvas.offsetHeight*dpr;
+  const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
+  const W=canvas.offsetWidth,H=canvas.offsetHeight;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#0c0c0f'; ctx.fillRect(0,0,W,H);
+  const DAYS=14,PAD={top:20,right:18,bottom:40,left:42};
+  const gW=W-PAD.left-PAD.right,gH=H-PAD.top-PAD.bottom;
+  const gx=i=>PAD.left+i*(gW/(DAYS-1)),gy=v=>PAD.top+gH*(1-Math.max(0,Math.min(1,v)));
+  const pts=[];
+  for(let i=DAYS-1;i>=0;i--){ const k=htDKey(-i); const dn=d.habits.length?(d.history[k]||[]).filter(id=>d.habits.find(h=>h.id===id)).length/d.habits.length:0; pts.push(dn); }
+  const mom=pts.map((v,i)=>{ const w=pts.slice(Math.max(0,i-2),i+1); return w.reduce((a,b)=>a+b,0)/w.length; });
+  [0,.25,.5,.75,1].forEach(v=>{ const y=gy(v); ctx.strokeStyle='rgba(255,255,255,.04)'; ctx.lineWidth=1; ctx.beginPath();ctx.moveTo(PAD.left,y);ctx.lineTo(PAD.left+gW,y);ctx.stroke(); ctx.fillStyle='#4a4846';ctx.font=`9px 'Courier New'`;ctx.textAlign='right';ctx.fillText(Math.round(v*100)+'%',PAD.left-6,y+3.5); });
+  const ga=ctx.createLinearGradient(0,PAD.top,0,PAD.top+gH); ga.addColorStop(0,'rgba(232,201,122,.18)'); ga.addColorStop(1,'rgba(232,201,122,.01)');
+  ctx.beginPath();ctx.moveTo(gx(0),gy(pts[0]));pts.forEach((v,i)=>ctx.lineTo(gx(i),gy(v)));ctx.lineTo(gx(DAYS-1),PAD.top+gH);ctx.lineTo(gx(0),PAD.top+gH);ctx.closePath();ctx.fillStyle=ga;ctx.fill();
+  ctx.beginPath();ctx.strokeStyle='#3ecf72';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);mom.forEach((v,i)=>i===0?ctx.moveTo(gx(i),gy(v)):ctx.lineTo(gx(i),gy(v)));ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.strokeStyle='#e8c97a';ctx.lineWidth=2.2;ctx.lineJoin='round';pts.forEach((v,i)=>i===0?ctx.moveTo(gx(i),gy(v)):ctx.lineTo(gx(i),gy(v)));ctx.stroke();
+  pts.forEach((v,i)=>{ ctx.beginPath();ctx.arc(gx(i),gy(v),v>0?4:2.5,0,Math.PI*2);ctx.fillStyle=v>0?'#e8c97a':'#333';ctx.fill(); });
+  ctx.fillStyle='#4a4846';ctx.font=`9px 'Courier New'`;ctx.textAlign='center';
+  for(let i=0;i<DAYS;i++){if(i%2===0||i===DAYS-1)ctx.fillText(htShort(-(DAYS-1-i)),gx(i),H-PAD.bottom+14);}
+  ctx.fillStyle='rgba(232,201,122,.65)';ctx.font=`bold 8.5px 'Courier New'`;ctx.fillText('TODAY',gx(DAYS-1),H-PAD.bottom+26);
+}
+function htInit(){ htRender(); }
+
+
+/* ═══════════════════════════════════════════
+   PROJECT 2: STUDY TRACKER
+═══════════════════════════════════════════ */
+const ST_KEY='studyOSv1';
+function stLoad(){ try{return JSON.parse(localStorage.getItem(ST_KEY))||[];}catch{return[];} }
+function stSave(d){ localStorage.setItem(ST_KEY,JSON.stringify(d)); }
+function stToday(){ const d=new Date(); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; }
+
+function stAdd(){
+  const subj=document.getElementById('stSubj').value.trim();
+  const hrs=parseFloat(document.getElementById('stHours').value)||0;
+  const mins=parseInt(document.getElementById('stMins').value)||0;
+  const type=document.getElementById('stType').value;
+  let dateVal=document.getElementById('stDateInp').value||stToday();
+  const total=hrs+(mins/60);
+  if(!subj||total<=0){alert('Please enter a subject and duration.');return;}
+  const sessions=stLoad();
+  sessions.unshift({id:Date.now(),subj,hours:total,type,date:dateVal});
+  stSave(sessions);
+  document.getElementById('stSubj').value='';
+  document.getElementById('stHours').value='';
+  document.getElementById('stMins').value='';
+  stRender();
+}
+function stDelete(id){ const s=stLoad().filter(x=>x.id!==id); stSave(s); stRender(); }
+function stClearToday(){ if(!confirm('Clear all today\'s sessions?'))return; const t=stToday(); stSave(stLoad().filter(x=>x.date!==t)); stRender(); }
+function stExport(){
+  const s=stLoad();
+  if(!s.length){alert('No sessions to export.');return;}
+  const csv=['Date,Subject,Hours,Type'].concat(s.map(x=>`${x.date},${x.subj},${x.hours.toFixed(2)},${x.type}`)).join('\n');
+  const a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='study_log.csv'; a.click();
+}
+function stStreak(sessions){
+  let streak=0; const d=new Date();
+  const hasDayOff = !sessions.find(s=>s.date===stToday());
+  if(hasDayOff) d.setDate(d.getDate()-1);
+  for(let i=0;i<365;i++){
+    const k=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+    if(sessions.find(s=>s.date===k)){streak++;d.setDate(d.getDate()-1);}else break;
+  }
+  return streak;
+}
+
+function stRender(){
+  const sessions=stLoad();
+  const today=stToday();
+  const todayH=sessions.filter(s=>s.date===today).reduce((a,s)=>a+s.hours,0);
+  const totalH=sessions.reduce((a,s)=>a+s.hours,0);
+  document.getElementById('stDate').textContent=new Date().toDateString().toUpperCase();
+  document.getElementById('stTotalH').textContent=totalH.toFixed(1)+'h';
+  document.getElementById('stTodayH').textContent=todayH.toFixed(1)+'h';
+  document.getElementById('stStreak').textContent=stStreak(sessions);
+  document.getElementById('stSessions').textContent=sessions.length;
+
+  // Sessions list
+  const el=document.getElementById('st-sessions');
+  if(!sessions.length){el.innerHTML='<div class="app-empty">NO SESSIONS YET — LOG ONE ABOVE</div>';return;}
+  el.innerHTML='';
+  sessions.slice(0,20).forEach(s=>{
+    const row=document.createElement('div'); row.className='st-row';
+    const typeColors={Study:'var(--acc)','Deep Work':'var(--acc)','Practice':'var(--grn)','Reading':'var(--blu)','Review':'var(--orn)','Project':'var(--pur)','Lecture':'var(--t2)'};
+    const col=typeColors[s.type]||'var(--t2)';
+    const h=Math.floor(s.hours),m=Math.round((s.hours-h)*60);
+    const dur=h>0?(m>0?`${h}h ${m}m`:`${h}h`):(m>0?`${m}m`:'<1m');
+    row.innerHTML=`
+      <div><div class="st-subj">${htEsc(s.subj)}</div><div class="st-meta">${s.date}</div></div>
+      <span class="badge badge-acc">${dur}</span>
+      <span style="font-family:var(--fm);font-size:.62rem;color:${col};">${s.type}</span>
+      <span style="font-family:var(--fm);font-size:.68rem;color:var(--acc2);">${s.hours.toFixed(2)}h</span>
+      <button class="app-btn abtn-r" onclick="stDelete(${s.id})" style="padding:.3rem .6rem;font-size:.6rem;">✕</button>
+    `;
+    el.appendChild(row);
+  });
+
+  // Subject breakdown
+  const subjMap={};
+  sessions.forEach(s=>{ if(!subjMap[s.subj])subjMap[s.subj]={hours:0,count:0,last:''}; subjMap[s.subj].hours+=s.hours; subjMap[s.subj].count++; if(s.date>subjMap[s.subj].last)subjMap[s.subj].last=s.date; });
+  const tb=document.getElementById('stSubjBody'); tb.innerHTML='';
+  Object.entries(subjMap).sort((a,b)=>b[1].hours-a[1].hours).forEach(([subj,v])=>{
+    const tr=document.createElement('tr'); tr.innerHTML=`<td>${htEsc(subj)}</td><td>${v.hours.toFixed(1)}h</td><td>${v.count}</td><td>${v.last}</td>`; tb.appendChild(tr);
+  });
+
+  stDrawChart(sessions);
+}
+
+function stDrawChart(sessions){
+  const canvas=document.getElementById('stCanvas'); if(!canvas||!canvas.offsetWidth)return;
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=canvas.offsetWidth*dpr; canvas.height=canvas.offsetHeight*dpr;
+  const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
+  const W=canvas.offsetWidth,H=canvas.offsetHeight;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#0c0c0f'; ctx.fillRect(0,0,W,H);
+  const PAD={top:15,right:15,bottom:35,left:42};
+  const gW=W-PAD.left-PAD.right,gH=H-PAD.top-PAD.bottom;
+  // Last 7 days data
+  const days=[];
+  for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; const h=sessions.filter(s=>s.date===k).reduce((a,s)=>a+s.hours,0); const lbl=`${p2(d.getMonth()+1)}/${p2(d.getDate())}`; days.push({h,lbl}); }
+  const maxH=Math.max(...days.map(d=>d.h),1);
+  const barW=gW/7*.6, gap=gW/7;
+  // Grid
+  ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;
+  [0,.25,.5,.75,1].forEach(v=>{const y=PAD.top+gH*(1-v); ctx.beginPath();ctx.moveTo(PAD.left,y);ctx.lineTo(PAD.left+gW,y);ctx.stroke(); ctx.fillStyle='#4a4846';ctx.font=`9px 'Courier New'`;ctx.textAlign='right';ctx.fillText((v*maxH).toFixed(1)+'h',PAD.left-5,y+3.5);});
+  // Bars
+  days.forEach((d,i)=>{
+    const x=PAD.left+i*gap+(gap-barW)/2, barH=d.h/maxH*gH, y=PAD.top+gH-barH;
+    const isToday=i===6;
+    // gradient
+    const grad=ctx.createLinearGradient(0,y,0,PAD.top+gH);
+    grad.addColorStop(0,isToday?'rgba(232,201,122,.8)':'rgba(232,201,122,.4)');
+    grad.addColorStop(1,isToday?'rgba(232,201,122,.2)':'rgba(232,201,122,.06)');
+    ctx.fillStyle=grad; ctx.beginPath();ctx.roundRect(x,y,barW,barH,2);ctx.fill();
+    // value
+    if(d.h>0){ctx.fillStyle='#e8c97a';ctx.font=`bold 8px 'Courier New'`;ctx.textAlign='center';ctx.fillText(d.h.toFixed(1),x+barW/2,y-5);}
+    // label
+    ctx.fillStyle=isToday?'#e8c97a':'#4a4846';ctx.font=`9px 'Courier New'`;ctx.textAlign='center';ctx.fillText(isToday?'TODAY':d.lbl,x+barW/2,H-PAD.bottom+14);
+  });
+}
+
+function stInit(){
+  document.getElementById('stDateInp').value=stToday();
+  stRender();
+}
+
+
+/* ═══════════════════════════════════════════
+   PROJECT 3: SORTING VISUALIZER
+═══════════════════════════════════════════ */
+let svArr=[], svAnimId=null, svRunning=false, svCmps=0, svSwps=0, svHighlight=[];
+const SV_INFO={
+  bubble:{name:'Bubble Sort',tc:'O(n²)',sc:'O(1)',desc:'Repeatedly steps through the list, compares adjacent elements, and swaps them if in the wrong order. Simple but inefficient — good for learning the basics of sorting.'},
+  selection:{name:'Selection Sort',tc:'O(n²)',sc:'O(1)',desc:'Finds the minimum element each pass and places it at the beginning. Makes at most n-1 swaps, which is useful when write operations are costly.'},
+  insertion:{name:'Insertion Sort',tc:'O(n²)',sc:'O(1)',desc:'Builds the sorted array one item at a time by inserting each element into its correct position. Efficient for small or nearly-sorted data.'},
+  merge:{name:'Merge Sort',tc:'O(n log n)',sc:'O(n)',desc:'Divide and conquer: splits array in half recursively, then merges sorted halves. Stable, reliable O(n log n) — used in real-world standard libraries.'},
+  quick:{name:'Quick Sort',tc:'O(n log n) avg',sc:'O(log n)',desc:'Picks a pivot and partitions elements around it. Very fast in practice with good pivot selection. Unstable but cache-friendly.'},
+  shell:{name:'Shell Sort',tc:'O(n log n)',sc:'O(1)',desc:'Generalization of insertion sort using decreasing gap sequences. Dramatically improves on insertion sort for larger arrays.'},
+  heap:{name:'Heap Sort',tc:'O(n log n)',sc:'O(1)',desc:'Builds a max-heap then extracts the maximum repeatedly. Guaranteed O(n log n) in all cases with O(1) extra space.'},
+  counting:{name:'Counting Sort',tc:'O(n+k)',sc:'O(k)',desc:'Non-comparison sort that counts occurrences. Lightning fast for integers in a known range (k). Shows that O(n log n) isn\'t always the floor.'}
+};
+
+function svInit(){
+  document.getElementById('svSize').addEventListener('input',function(){document.getElementById('svSizeLbl').textContent=this.value;});
+  document.getElementById('svSpeed').addEventListener('input',function(){document.getElementById('svSpeedLbl').textContent=this.value;});
+  document.getElementById('svAlgo').addEventListener('change',svUpdateInfo);
+  svShuffle(); svUpdateInfo();
+}
+
+function svUpdateInfo(){
+  const algo=document.getElementById('svAlgo').value,info=SV_INFO[algo];
+  document.getElementById('svInfo').innerHTML=`<strong style="color:var(--t1)">${info.name}</strong> &nbsp;|&nbsp; Time: <span style="color:var(--acc)">${info.tc}</span> &nbsp;|&nbsp; Space: <span style="color:var(--blu)">${info.sc}</span><br><br>${info.desc}`;
+}
+
+function svShuffle(){
+  if(svRunning){cancelAnimationFrame(svAnimId);svRunning=false;}
+  const n=parseInt(document.getElementById('svSize').value);
+  svArr=Array.from({length:n},(_,i)=>Math.floor(Math.random()*(n-1))+2);
+  svHighlight=[];svCmps=0;svSwps=0;
+  document.getElementById('svCmps').textContent='0';
+  document.getElementById('svSwps').textContent='0';
+  document.getElementById('svTime').textContent='0ms';
+  document.getElementById('svStatus').textContent='Ready';
+  document.getElementById('svStartBtn').textContent='▶ Sort';
+  svDraw();
+}
+function svReset(){ svShuffle(); }
+
+function svDraw(){
+  const canvas=document.getElementById('sv-canvas'); if(!canvas||!canvas.offsetWidth)return;
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=canvas.offsetWidth*dpr; canvas.height=canvas.offsetHeight*dpr;
+  const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
+  const W=canvas.offsetWidth,H=canvas.offsetHeight;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#0c0c0f'; ctx.fillRect(0,0,W,H);
+  const n=svArr.length,max=Math.max(...svArr),bw=W/n;
+  svArr.forEach((v,i)=>{
+    const bh=Math.max(2,(v/max)*(H-10));
+    let color='#e8c97a';
+    if(svHighlight[i]==='compare') color='#4f8ef7';
+    else if(svHighlight[i]==='swap') color='#e05252';
+    else if(svHighlight[i]==='sorted') color='#3ecf72';
+    const x=i*bw, y=H-bh;
+    ctx.fillStyle=color; ctx.fillRect(x+.5,y,Math.max(1,bw-1),bh);
+  });
+}
+
+function svDelay(){ return Math.max(2,60-parseInt(document.getElementById('svSpeed').value)*5); }
+
+async function svStart(){
+  if(svRunning){cancelAnimationFrame(svAnimId);svRunning=false;document.getElementById('svStartBtn').textContent='▶ Sort';document.getElementById('svStatus').textContent='Stopped';return;}
+  svRunning=true; svCmps=0; svSwps=0;
+  document.getElementById('svStartBtn').textContent='⏹ Stop';
+  document.getElementById('svStatus').textContent='Sorting…';
+  const t0=performance.now();
+  const algo=document.getElementById('svAlgo').value;
+  await svAlgorithms[algo]();
+  if(svRunning){
+    svHighlight=new Array(svArr.length).fill('sorted');
+    svDraw();
+    const ms=Math.round(performance.now()-t0);
+    document.getElementById('svTime').textContent=ms+'ms';
+    document.getElementById('svStatus').textContent='Done ✓';
+    document.getElementById('svStartBtn').textContent='▶ Sort';
+    svRunning=false;
+  }
+}
+
+function svStep(hl){ svHighlight=hl; svDraw(); document.getElementById('svCmps').textContent=svCmps; document.getElementById('svSwps').textContent=svSwps; }
+function svWait(){ return new Promise(r=>{ if(!svRunning){r();return;} setTimeout(r,svDelay()); }); }
+
+const svAlgorithms={
+  async bubble(){
+    const a=svArr,n=a.length;
+    for(let i=0;i<n-1;i++){ for(let j=0;j<n-i-1;j++){ if(!svRunning)return; svCmps++; svStep(a.map((_,k)=>k===j||k===j+1?'compare':k>=n-i?'sorted':'')); await svWait(); if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];svSwps++;svStep(a.map((_,k)=>k===j||k===j+1?'swap':k>=n-i?'sorted':''));await svWait();} } }
+  },
+  async selection(){
+    const a=svArr,n=a.length;
+    for(let i=0;i<n-1;i++){ let mi=i; for(let j=i+1;j<n;j++){ if(!svRunning)return; svCmps++; svStep(a.map((_,k)=>k===j?'compare':k===mi?'swap':k<i?'sorted':'')); await svWait(); if(a[j]<a[mi])mi=j; } if(mi!==i){[a[i],a[mi]]=[a[mi],a[i]];svSwps++;} }
+  },
+  async insertion(){
+    const a=svArr,n=a.length;
+    for(let i=1;i<n;i++){ let j=i; while(j>0){ if(!svRunning)return; svCmps++; svStep(a.map((_,k)=>k===j||k===j-1?'compare':k<i?'sorted':'')); await svWait(); if(a[j]<a[j-1]){[a[j],a[j-1]]=[a[j-1],a[j]];svSwps++;j--;}else break; } }
+  },
+  async merge(){
+    const a=svArr;
+    async function ms(lo,hi){ if(lo>=hi||!svRunning)return; const mid=Math.floor((lo+hi)/2); await ms(lo,mid); await ms(mid+1,hi); const tmp=[]; let l=lo,r=mid+1; while(l<=mid&&r<=hi){svCmps++;if(a[l]<=a[r])tmp.push(a[l++]);else tmp.push(a[r++]);} while(l<=mid)tmp.push(a[l++]); while(r<=hi)tmp.push(a[r++]); for(let i=0;i<tmp.length;i++){a[lo+i]=tmp[i];svSwps++;} svStep(a.map((_,k)=>k>=lo&&k<=hi?'swap':'')); await svWait(); }
+    await ms(0,a.length-1);
+  },
+  async quick(){
+    const a=svArr;
+    async function qp(lo,hi){ if(lo>=hi||!svRunning)return; const p=a[hi]; let i=lo-1; for(let j=lo;j<hi;j++){svCmps++;svStep(a.map((_,k)=>k===j||k===hi?'compare':''));await svWait();if(a[j]<=p){i++;[a[i],a[j]]=[a[j],a[i]];svSwps++;svStep(a.map((_,k)=>k===i||k===j?'swap':''));await svWait();}} [a[i+1],a[hi]]=[a[hi],a[i+1]];svSwps++; await qp(lo,i); await qp(i+2,hi); }
+    await qp(0,a.length-1);
+  },
+  async shell(){
+    const a=svArr,n=a.length; let gap=Math.floor(n/2);
+    while(gap>0){ for(let i=gap;i<n;i++){ const t=a[i]; let j=i; while(j>=gap){svCmps++;svStep(a.map((_,k)=>k===j||k===j-gap?'compare':''));await svWait();if(!svRunning)return;if(a[j-gap]>t){a[j]=a[j-gap];svSwps++;j-=gap;}else break;} a[j]=t; } gap=Math.floor(gap/2); }
+  },
+  async heap(){
+    const a=svArr,n=a.length;
+    async function hf(n,i){ let l=2*i+1,r=2*i+2,m=i; svCmps++;if(l<n&&a[l]>a[m])m=l; svCmps++;if(r<n&&a[r]>a[m])m=r; if(m!==i){[a[i],a[m]]=[a[m],a[i]];svSwps++;svStep(a.map((_,k)=>k===i||k===m?'swap':''));await svWait();await hf(n,m);} }
+    for(let i=Math.floor(n/2)-1;i>=0;i--){if(!svRunning)return;await hf(n,i);}
+    for(let i=n-1;i>0;i--){if(!svRunning)return;[a[0],a[i]]=[a[i],a[0]];svSwps++;await hf(i,0);}
+  },
+  async counting(){
+    const a=svArr,max=Math.max(...a),count=new Array(max+1).fill(0);
+    a.forEach(v=>{count[v]++;svCmps++;});
+    let idx=0;
+    for(let v=0;v<=max;v++){ while(count[v]>0){if(!svRunning)return;a[idx++]=v;count[v]--;svSwps++;svStep(a.map((_,k)=>k<idx?'sorted':''));await svWait();} }
+  }
+};
+
+
+/* ═══════════════════════════════════════════
+   PROJECT 4: WORKOUT LOG
+═══════════════════════════════════════════ */
+const WL_KEY='workoutOSv1';
+function wlLoad(){ try{return JSON.parse(localStorage.getItem(WL_KEY))||[];}catch{return[];} }
+function wlSave(d){ localStorage.setItem(WL_KEY,JSON.stringify(d)); }
+function wlToday(){ const d=new Date(); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; }
+
+function wlAdd(){
+  const ex=document.getElementById('wlExInp').value.trim();
+  const sets=parseInt(document.getElementById('wlSets').value)||1;
+  const reps=parseInt(document.getElementById('wlReps').value)||1;
+  const weight=parseFloat(document.getElementById('wlWeight').value)||0;
+  let date=document.getElementById('wlDateInp').value||wlToday();
+  if(!ex){alert('Enter exercise name.');return;}
+  const logs=wlLoad();
+  const volume=sets*reps*weight;
+  // Check PR
+  const prev=logs.filter(l=>l.ex===ex&&l.weight>0);
+  const isPR=prev.length===0||(weight>0&&weight>Math.max(...prev.map(l=>l.weight)));
+  logs.unshift({id:Date.now(),ex,sets,reps,weight,volume,date,isPR:isPR&&weight>0});
+  wlSave(logs);
+  document.getElementById('wlExInp').value='';
+  wlRender();
+}
+function wlDelete(id){ wlSave(wlLoad().filter(x=>x.id!==id)); wlRender(); }
+
+function wlRender(){
+  const logs=wlLoad();
+  document.getElementById('wlDate').textContent=new Date().toDateString().toUpperCase();
+  const totalVol=logs.reduce((a,l)=>a+l.volume,0);
+  const prs=logs.filter(l=>l.isPR).length;
+  document.getElementById('wlSessions').textContent=logs.length;
+  document.getElementById('wlVolume').textContent=Math.round(totalVol).toLocaleString();
+  document.getElementById('wlPRs').textContent=prs;
+  // Week streak (days with at least one log)
+  let streak=0; const d=new Date(); if(!logs.find(l=>l.date===wlToday()))d.setDate(d.getDate()-1);
+  for(let i=0;i<52;i++){ const k=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; if(logs.find(l=>l.date===k)){streak++;d.setDate(d.getDate()-7);}else break; }
+  document.getElementById('wlStreak').textContent=streak+'w';
+  // Update chart exercise list
+  const exSet=[...new Set(logs.map(l=>l.ex))];
+  const sel=document.getElementById('wlChartEx');
+  const prev=sel.value;
+  sel.innerHTML='<option value="">Select exercise…</option>';
+  exSet.forEach(e=>{const o=document.createElement('option');o.value=e;o.textContent=e;sel.appendChild(o);});
+  if(prev&&exSet.includes(prev))sel.value=prev;
+  wlDrawChart();
+  // List
+  const list=document.getElementById('wl-list');
+  if(!logs.length){list.innerHTML='<div class="app-empty">NO LOGS YET — ADD YOUR FIRST SET ABOVE</div>';return;}
+  list.innerHTML='';
+  logs.slice(0,30).forEach(l=>{
+    const row=document.createElement('div'); row.className=`wl-row${l.isPR?' pr-row':''}`;
+    row.innerHTML=`
+      <div><div class="wl-name">${htEsc(l.ex)}${l.isPR?'<span class="badge badge-acc" style="margin-left:.5rem;font-size:.55rem;">PR</span>':''}</div><div class="wl-date">${l.date}</div></div>
+      <span class="wl-val">${l.sets}×${l.reps}</span>
+      <span class="wl-val">${l.weight>0?l.weight+'kg':'BW'}</span>
+      <span class="wl-val" style="color:var(--t3);">${l.volume>0?Math.round(l.volume)+'kg vol':''}</span>
+      <button class="app-btn abtn-r" onclick="wlDelete(${l.id})" style="padding:.3rem .6rem;font-size:.6rem;">✕</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+function wlDrawChart(){
+  const canvas=document.getElementById('wl-canvas'); if(!canvas||!canvas.offsetWidth)return;
+  const ex=document.getElementById('wlChartEx').value;
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=canvas.offsetWidth*dpr; canvas.height=canvas.offsetHeight*dpr;
+  const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
+  const W=canvas.offsetWidth,H=canvas.offsetHeight;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#0c0c0f'; ctx.fillRect(0,0,W,H);
+  if(!ex){ ctx.fillStyle='var(--t3)';ctx.font=`13px 'Courier New'`;ctx.textAlign='center';ctx.fillText('Select an exercise to view progress',W/2,H/2);return; }
+  const logs=wlLoad().filter(l=>l.ex===ex&&l.weight>0).reverse().slice(-20);
+  if(logs.length<2){ ctx.fillStyle='var(--t3)';ctx.font=`12px 'Courier New'`;ctx.textAlign='center';ctx.fillText('Not enough data yet — log more sets',W/2,H/2);return; }
+  const PAD={top:20,right:20,bottom:35,left:55};
+  const gW=W-PAD.left-PAD.right,gH=H-PAD.top-PAD.bottom;
+  const maxW=Math.max(...logs.map(l=>l.weight)),minW=Math.min(...logs.map(l=>l.weight))-5;
+  const n=logs.length;
+  const gx=i=>PAD.left+i*(gW/(n-1));
+  const gy=v=>PAD.top+gH*(1-(v-minW)/(maxW-minW+0.01));
+  // Grid
+  [0,.25,.5,.75,1].forEach(v=>{ const y=PAD.top+gH*(1-v),val=minW+(maxW-minW)*v; ctx.strokeStyle='rgba(255,255,255,.04)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PAD.left,y);ctx.lineTo(PAD.left+gW,y);ctx.stroke();ctx.fillStyle='#4a4846';ctx.font=`9px 'Courier New'`;ctx.textAlign='right';ctx.fillText(val.toFixed(1)+'kg',PAD.left-5,y+3.5); });
+  // Area
+  const grad=ctx.createLinearGradient(0,PAD.top,0,PAD.top+gH);
+  grad.addColorStop(0,'rgba(224,82,82,.2)'); grad.addColorStop(1,'rgba(224,82,82,.01)');
+  ctx.beginPath();ctx.moveTo(gx(0),gy(logs[0].weight));logs.forEach((l,i)=>ctx.lineTo(gx(i),gy(l.weight)));ctx.lineTo(gx(n-1),PAD.top+gH);ctx.lineTo(gx(0),PAD.top+gH);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  // Line
+  ctx.beginPath();ctx.strokeStyle='#e05252';ctx.lineWidth=2;ctx.lineJoin='round';logs.forEach((l,i)=>i===0?ctx.moveTo(gx(i),gy(l.weight)):ctx.lineTo(gx(i),gy(l.weight)));ctx.stroke();
+  // Dots + PR markers
+  logs.forEach((l,i)=>{
+    ctx.beginPath();ctx.arc(gx(i),gy(l.weight),l.isPR?5:3.5,0,Math.PI*2);ctx.fillStyle=l.isPR?'#e8c97a':'#e05252';ctx.fill();
+    if(l.isPR){ctx.fillStyle='#e8c97a';ctx.font=`bold 8px 'Courier New'`;ctx.textAlign='center';ctx.fillText('PR',gx(i),gy(l.weight)-10);}
+    if(i%Math.ceil(n/6)===0||i===n-1){ctx.fillStyle='#4a4846';ctx.font=`8px 'Courier New'`;ctx.textAlign='center';ctx.fillText(l.date.slice(5),gx(i),H-PAD.bottom+13);}
+  });
+}
+
+function wlInit(){
+  document.getElementById('wlDateInp').value=wlToday();
+  wlRender();
+}
+
+
+/* ═══════════════════════════════════════════
+   PROJECT 5: TEXT CLASSIFIER
+═══════════════════════════════════════════ */
+const TC_POS_WORDS=['good','great','excellent','amazing','awesome','fantastic','wonderful','outstanding','superb','brilliant','love','loved','loving','best','better','perfect','happy','joy','joyful','pleased','delighted','excited','thrilled','positive','success','successful','win','winning','achieved','accomplish','accomplished','incredible','impressive','beautiful','enjoy','enjoyed','enjoying','helpful','efficient','productive','strong','powerful','motivated','inspired','inspiring','clear','confident','hope','hopeful','improve','improved','improving','benefit','beneficial','reward','rewarding','progress','advance','advanced','useful','quality','valuable','trust','reliable','safe','clean','smart','intelligent','innovative','creative','effective','fun','glad','grateful','thankful','appreciate','admire','praise','celebrate','victory','triumph','potential','opportunity','growth','develop','learning'];
+const TC_NEG_WORDS=['bad','terrible','horrible','awful','dreadful','poor','worst','worse','hate','hated','hating','dislike','ugly','fail','failed','failing','failure','error','wrong','broken','useless','stupid','dumb','boring','annoying','frustrating','frustrated','angry','upset','sad','unhappy','depressed','miserable','anxious','worried','fear','afraid','scared','dangerous','harmful','risk','problem','issue','difficult','hard','impossible','never','cannot','lack','missing','broken','corrupt','damage','damaged','loss','lost','waste','wasted','delay','slow','weak','inefficient','ineffective','careless','negligent','lazy','irresponsible','rude','disrespectful','cruel','violent','abuse','abusive','toxic','negative','decline','deteriorate','worse','crash','bug','glitch','spam','scam','fraud','fake','lie','dishonest','cheat','steal'];
+const TC_EMOTIONS={joy:['happy','joy','excited','thrilled','delighted','wonderful','celebrate'],anger:['angry','furious','outraged','annoyed','frustrated','hate','rage'],fear:['afraid','scared','fear','anxious','worried','dread','terror'],sadness:['sad','unhappy','depressed','miserable','grief','sorrow','cry'],surprise:['wow','surprising','unexpected','shocked','amazed','unbelievable'],disgust:['disgusting','gross','awful','horrible','terrible','revolting']};
+let tcHistory=[];
+function tcStats(){
+  document.getElementById('tcAnalyzed').textContent=tcHistory.length;
+  document.getElementById('tcPositive').textContent=tcHistory.filter(h=>h.sentiment==='Positive').length;
+  document.getElementById('tcNegative').textContent=tcHistory.filter(h=>h.sentiment==='Negative').length;
+  document.getElementById('tcNeutral').textContent=tcHistory.filter(h=>h.sentiment==='Neutral').length;
+}
+function tcAnalyze(){
+  const text=document.getElementById('tcInput').value.trim();
+  if(!text){document.getElementById('tcInput').focus();return;}
+  const result=tcClassify(text);
+  tcShowResult(result);
+  tcHistory.unshift({text:text.slice(0,80),sentiment:result.sentiment,conf:result.conf,ts:new Date().toLocaleTimeString()});
+  if(tcHistory.length>20)tcHistory.pop();
+  tcRenderHistory();
+  tcStats();
+}
+function tcClassify(text){
+  const words=text.toLowerCase().replace(/[^a-z\s']/g,' ').split(/\s+/).filter(Boolean);
+  let pos=0,neg=0;
+  const posHits=[],negHits=[];
+  words.forEach(w=>{ if(TC_POS_WORDS.includes(w)){pos++;if(!posHits.includes(w))posHits.push(w);} if(TC_NEG_WORDS.includes(w)){neg++;if(!negHits.includes(w))negHits.push(w);} });
+  // Negation handling
+  words.forEach((w,i)=>{ if(['not','no','never','neither','barely','hardly'].includes(w)){ if(words[i+1]&&TC_POS_WORDS.includes(words[i+1])){pos--;neg++;} } });
+  const total=pos+neg||1;
+  let posScore=pos/total,negScore=neg/total,neuScore=0;
+  if(pos===0&&neg===0){posScore=0;negScore=0;neuScore=1;}
+  else{const conf=Math.abs(pos-neg)/total; neuScore=Math.max(0,1-conf-.2);}
+  // Normalize
+  const sum=posScore+negScore+neuScore||1;
+  posScore/=sum;negScore/=sum;neuScore/=sum;
+  let sentiment='Neutral',conf=Math.round(neuScore*100);
+  if(posScore>negScore&&posScore>neuScore){sentiment='Positive';conf=Math.round(posScore*100);}
+  else if(negScore>posScore&&negScore>neuScore){sentiment='Negative';conf=Math.round(negScore*100);}
+  // Emotions
+  const emotions=[];
+  Object.entries(TC_EMOTIONS).forEach(([emo,kwds])=>{ if(words.some(w=>kwds.includes(w)))emotions.push(emo); });
+  return{sentiment,conf,posScore:Math.round(posScore*100),negScore:Math.round(negScore*100),neuScore:Math.round(neuScore*100),posHits,negHits,emotions,wordCount:words.length};
+}
+function tcShowResult(r){
+  document.getElementById('tcResult').style.display='block';
+  const colors={Positive:'var(--grn)',Negative:'var(--red)',Neutral:'var(--blu)'};
+  const emojis={Positive:'✓ Positive',Negative:'✕ Negative',Neutral:'~ Neutral'};
+  document.getElementById('tcSentLabel').textContent=emojis[r.sentiment]||r.sentiment;
+  document.getElementById('tcSentLabel').style.color=colors[r.sentiment]||'var(--t2)';
+  document.getElementById('tcConf').textContent=`Confidence: ${r.conf}% · Words analyzed: ${r.wordCount}`;
+  setTimeout(()=>{document.getElementById('tcPBar').style.width=r.posScore+'%';document.getElementById('tcNBar').style.width=r.negScore+'%';document.getElementById('tcUBar').style.width=r.neuScore+'%';},50);
+  document.getElementById('tcPPct').textContent=r.posScore+'%';
+  document.getElementById('tcNPct').textContent=r.negScore+'%';
+  document.getElementById('tcUPct').textContent=r.neuScore+'%';
+  // Emotion tags
+  const erow=document.getElementById('tcEmotionRow');
+  if(r.emotions.length){erow.style.display='flex';erow.innerHTML='<span style="color:var(--t3)">Emotions:</span>'+r.emotions.map(e=>`<span class="badge badge-pur">${e}</span>`).join('');}
+  else{erow.style.display='none';}
+  // Keywords
+  const krow=document.getElementById('tcKwRow');
+  krow.innerHTML='';
+  r.posHits.forEach(w=>{const s=document.createElement('span');s.className='tc-kw';s.style.background='rgba(62,207,114,.1)';s.style.color='var(--grn)';s.style.border='1px solid rgba(62,207,114,.2)';s.textContent='+'+w;krow.appendChild(s);});
+  r.negHits.forEach(w=>{const s=document.createElement('span');s.className='tc-kw';s.style.background='rgba(224,82,82,.1)';s.style.color='var(--red)';s.style.border='1px solid rgba(224,82,82,.2)';s.textContent='-'+w;krow.appendChild(s);});
+  // Analysis text
+  let analysis=`The text contains <strong style="color:var(--t1)">${r.wordCount} words</strong>. `;
+  if(r.posHits.length) analysis+=`Positive signal words: <em style="color:var(--grn)">${r.posHits.slice(0,5).join(', ')}</em>. `;
+  if(r.negHits.length) analysis+=`Negative signal words: <em style="color:var(--red)">${r.negHits.slice(0,5).join(', ')}</em>. `;
+  if(r.posHits.length===0&&r.negHits.length===0) analysis+='No strong sentiment signal words detected — text appears objective or neutral.';
+  if(r.emotions.length) analysis+=`Emotional tones detected: <em style="color:var(--pur)">${r.emotions.join(', ')}</em>.`;
+  document.getElementById('tcAnalysis').innerHTML=analysis;
+}
+function tcRenderHistory(){
+  const el=document.getElementById('tcHistory');
+  if(!tcHistory.length){el.innerHTML='<div class="app-empty">No analyses yet</div>';return;}
+  el.innerHTML='';
+  const colors={Positive:'badge-grn',Negative:'badge-red',Neutral:'badge-blu'};
+  tcHistory.forEach(h=>{
+    const item=document.createElement('div');item.className='tc-hist-item';
+    item.innerHTML=`<span class="tc-hist-text">${htEsc(h.text)}${h.text.length>=80?'…':''}</span><span class="badge ${colors[h.sentiment]||''}">${h.sentiment}</span><span style="font-family:var(--fm);font-size:.58rem;color:var(--t3);">${h.ts}</span>`;
+    el.appendChild(item);
+  });
+}
+function tcBatch(){
+  const samples=["I absolutely love this! The performance is outstanding and the design is beautiful.","This is terrible. Nothing works and it keeps crashing. Completely useless waste of time.","The weather today is 22 degrees with moderate wind speeds from the northwest.","I'm so excited about the new project! Can't wait to get started on building something amazing.","The system failed again. I'm frustrated and angry about these constant errors and bugs.","Today I reviewed three chapters and completed two coding exercises. Progress is steady."];
+  let i=0;
+  const interval=setInterval(()=>{
+    if(i>=samples.length){clearInterval(interval);return;}
+    document.getElementById('tcInput').value=samples[i];
+    tcAnalyze();
+    i++;
+  },600);
+}
+function tcClear(){ document.getElementById('tcInput').value=''; document.getElementById('tcResult').style.display='none'; }
+function tcInit(){ tcStats(); tcRenderHistory(); }
+
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+window.addEventListener('resize',()=>{
+  const m=document.querySelector('.modal.open'); if(!m)return;
+  if(m.id==='svModal')svDraw();
+  if(m.id==='stModal'){const s=stLoad();stDrawChart(s);}
+  if(m.id==='wlModal')wlDrawChart();
+  if(m.id==='htModal'&&document.getElementById('ht-graph').classList.contains('active'))htDrawGraph();
+},{passive:true});
+</script>
+</body>
+</html>
